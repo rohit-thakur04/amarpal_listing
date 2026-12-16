@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #141922;
+  --color-navy-2: #1a2130;
+  --color-card: #212a3b;
+  --color-card-hover: #2a3448;
+  --color-line: #2e3a4f;
+  --color-line-light: #43546e;
+  --color-amber: #f59e0b;
+  --color-amber-light: #fbbf24;
+  --color-amber-dark: #d97706;
+  --color-ink: #140f06;
+  --color-muted: #a1a1aa;
+  --color-faint: #71717a;
+  --font-sans: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces", "Times New Roman", serif;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-navy text-white font-sans antialiased; }
+  ::selection { @apply bg-amber text-ink; }
+  input, select, textarea, button { font: inherit; }
+  /* 16px+ inputs stop iPhones from zooming in on tap */
+  input, select, textarea { font-size: 16px; }
+}
+
+@layer components {
+  .input {
+    @apply w-full min-h-12 rounded-xl border border-line bg-navy px-4 py-3 text-white placeholder:text-faint outline-none transition focus:border-amber focus:ring-4 focus:ring-amber/15;
+  }
+  .label { @apply mb-1.5 block text-[15px] font-medium text-white; }
+  .hint { @apply mt-1 text-sm text-faint; }
+  .error { @apply mt-1 text-sm text-red-400; }
+  .card { @apply rounded-2xl border border-line bg-card; }
+  .btn {
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-5 font-semibold transition select-none disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary { @apply bg-amber text-ink shadow-[0_4px_15px_#f59e0b4d] hover:bg-amber-light; }
+  .btn-outline { @apply border border-line-light text-white hover:border-amber hover:text-amber; }
+  .btn-ghost { @apply text-muted hover:bg-white/5 hover:text-white; }
+  .btn-danger { @apply border border-red-500/40 text-red-300 hover:bg-red-500/10; }
+  .section-title { @apply font-display text-xl font-bold; }
+}
+
+.safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom) + 0.5rem); }
