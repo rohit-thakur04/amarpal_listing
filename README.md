@@ -20,7 +20,7 @@ A projects website for Amarpal Singh (real estate consultant, Gurugram) with an 
 
 ## Part 1: Setup (for whoever installs it)
 
-You need **Node.js 20 or newer** ([nodejs.org](https://nodejs.org), "LTS" version) and a free **GitHub** account.
+You need **Node.js 22 or newer** ([nodejs.org](https://nodejs.org), "LTS" version) and a free **GitHub** account.
 
 ### Step 1: Create a MongoDB Atlas database (free)
 
