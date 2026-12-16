@@ -44,6 +44,7 @@
 
   /** Only allow http(s) links from the API. */
   function safeUrl(url) {
+    if (typeof url !== "string" || !url.trim()) return "";
     try {
       const u = new URL(url, location.href);
       return u.protocol === "https:" || u.protocol === "http:" ? u.href : "";
