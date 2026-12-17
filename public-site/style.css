@@ -324,6 +324,7 @@ svg{flex-shrink:0}
 .footer__about{margin-top:18px;max-width:360px;font-size:15px}
 .footer__col{display:flex;flex-direction:column;gap:10px}
 .footer__col h4{font-family:var(--serif);font-size:18px;font-weight:600;color:#fff;margin-bottom:6px}
+.footer__col h4.footer__sub{margin-top:18px}
 .footer__col a,.footer__col span{font-size:14.5px;transition:color .3s,transform .4s var(--ease);overflow-wrap:anywhere;width:fit-content}
 .footer__col a:hover{color:var(--gold-light);transform:translateX(6px)}
 .footer__bottom{display:flex;justify-content:space-between;gap:10px;padding-top:26px;border-top:1px solid #ffffff1a;font-size:14px}
