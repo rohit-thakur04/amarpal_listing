@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projects by Amarpal Singh | Current, Upcoming &amp; Past Projects in Gurugram</title>
-  <meta name="description" content="Handpicked commercial and residential projects in Gurugram by Amarpal Singh: what's selling now, new launches and completed deals. RERA-registered projects from trusted developers." />
-  <meta property="og:title" content="Projects by Amarpal Singh, Gurugram" />
-  <meta property="og:description" content="Current, upcoming and past real estate projects in Gurugram, personally curated by Amarpal Singh." />
+  <title>Amarpal Singh | Real Estate Consultant in Gurugram | Commercial &amp; Residential Projects</title>
+  <meta name="description" content="Amarpal Singh helps investors, businesses and families buy, lease and manage commercial and residential property in Gurugram. 15+ years of experience, RERA-registered projects only." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Amarpal Singh | Real Estate Consultant in Gurugram | Commercial &amp; Residential Projects" />
+  <meta property="og:description" content="Amarpal Singh helps investors, businesses and families buy, lease and manage commercial and residential property in Gurugram. 15+ years of experience, RERA-registered projects only." />
   <meta property="og:image" content="assets/vantaje.jpg" />
   <meta name="theme-color" content="#0f3b2e" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='32' fill='%230f3b2e'/><text x='50%' y='56%' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23c9a45c' text-anchor='middle' dominant-baseline='middle'>A</text></svg>" />
@@ -15,43 +16,42 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body data-page="index">
+  <a class="skip" href="#main">Skip to content</a>
   <div class="progress" id="progress"></div>
 
-  <!-- NAV -->
   <header class="nav" id="nav">
     <div class="container nav__inner">
-      <a href="#top" class="brand" aria-label="Amarpal Singh Projects, home">
+      <a href="/" class="brand" aria-label="Amarpal Singh, home">
         <span class="brand__name">Amarpal Singh</span>
-        <span class="brand__tag">Projects · Gurugram</span>
+        <span class="brand__tag">Real Estate · Gurugram</span>
       </a>
-      <nav class="nav__links" id="navLinks">
-        <a href="#featured" data-nav-featured>Featured</a>
-        <a href="#projects" data-nav-projects>Projects</a>
-        <a href="#advisor">Your Advisor</a>
-        <a href="#contact">Contact</a>
+      <nav class="nav__links" id="navLinks" aria-label="Main">
+        <a href="/" aria-current="page" class="active">Home</a>
+        <a href="/about">About</a>
+        <a href="/services">Services</a>
+        <a href="/projects">Projects</a>
+        <a href="/contact">Contact</a>
+        <a href="/contact#enquire" class="nav__menu-cta">Book a Consultation</a>
       </nav>
-      <a href="#contact" class="btn btn-gold btn-sm nav__cta magnetic">Enquire Now</a>
-      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <a href="/contact#enquire" class="btn btn-gold btn-sm nav__cta magnetic">Book a Consultation</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     </div>
   </header>
 
-  <main id="top">
-    <!-- HERO: full-width photo -->
+  <main id="main">
     <section class="hero">
       <div class="hero__media" aria-hidden="true">
         <img class="hero__bg" data-hero-bg src="assets/vantaje.jpg" alt="" />
       </div>
       <div class="hero__overlay" aria-hidden="true"></div>
       <div class="container hero__inner">
-        <p class="eyebrow eyebrow--light reveal">Gurugram · Handpicked Real Estate</p>
+        <p class="eyebrow eyebrow--light reveal">Real Estate Consultant · Gurugram</p>
         <h1 class="hero__title reveal">Gurugram's Finest Projects, <em>Personally Curated.</em></h1>
-        <p class="hero__lead reveal">Commercial and residential projects I recommend with confidence: what's selling now, what's launching next, and the deals I've already delivered. Every one is RERA-registered and from a trusted developer.</p>
+        <p class="hero__lead reveal">For more than 15 years I've helped investors, businesses and families buy, lease and manage commercial and residential property in Gurugram. Every project I recommend is RERA-registered and from a developer I trust.</p>
         <div class="hero__actions reveal">
-          <a href="#projects" class="btn btn-gold magnetic">Explore Projects
-            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a href="#" class="btn btn-glass magnetic" data-wa-link data-wa-text="Hi Amarpal, I saw your projects website and would like to know more.">WhatsApp Me</a>
+          <a href="/projects" class="btn btn-gold magnetic">Explore Projects <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="#" class="btn btn-glass magnetic" data-wa-link data-wa-text="Hi Amarpal, I saw your website and would like to know more.">WhatsApp Me</a>
         </div>
       </div>
       <div class="container hero__bar-wrap">
@@ -59,12 +59,17 @@
           <li><b data-count-current>–</b><span>Projects selling now</span></li>
           <li><b data-count-upcoming>–</b><span>Upcoming launches</span></li>
           <li><b><span data-years>15</span>+</b><span>Years in Gurugram real estate</span></li>
-          <li class="hero__bar-cta"><a href="#contact">Book a site visit <span aria-hidden="true">→</span></a></li>
+          <li class="hero__bar-cta"><a href="/contact#enquire">Book a site visit <span aria-hidden="true">→</span></a></li>
         </ul>
       </div>
     </section>
 
-    <!-- FEATURED -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Commercial Spaces</span><span>Retail & High Street</span><span>Office Leasing</span><span>Luxury Residences</span><span>Investment Advisory</span><span>Portfolio Management</span><span>Sohna Road</span><span>Golf Course Extension Road</span><span>RERA-Registered Projects</span><span>Commercial Spaces</span><span>Retail & High Street</span><span>Office Leasing</span><span>Luxury Residences</span><span>Investment Advisory</span><span>Portfolio Management</span><span>Sohna Road</span><span>Golf Course Extension Road</span><span>RERA-Registered Projects</span>
+      </div>
+    </div>
+
     <section class="section featured" id="featured">
       <div class="container">
         <div class="head">
@@ -78,65 +83,88 @@
       </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section class="section projects" id="projects">
+    <section class="section home-projects" id="homeProjects">
       <div class="container">
         <div class="head">
-          <span class="label reveal">The Collection</span>
-          <h2 class="title reveal">Current, Upcoming &amp; <span class="accent">Past Projects</span></h2>
-          <p class="subtitle reveal">Browse what's available today, see new launches before the public, and look through projects I've already delivered.</p>
+          <span class="label reveal" data-home-label>Projects Selling Now</span>
+          <h2 class="title reveal">Handpicked for <span class="accent">You</span></h2>
+          <p class="subtitle reveal">A few of the RERA-registered projects I'm recommending right now. Tap any project for photos, videos and full details.</p>
         </div>
-
-        <div class="tabs reveal" role="tablist" aria-label="Project type" id="tabs">
-          <span class="tabs__pill" aria-hidden="true"></span>
-          <button role="tab" class="tabs__btn" data-tab="current" aria-selected="true" aria-controls="grid">Current <i data-tab-count></i></button>
-          <button role="tab" class="tabs__btn" data-tab="upcoming" aria-selected="false" aria-controls="grid">Upcoming <i data-tab-count></i></button>
-          <button role="tab" class="tabs__btn" data-tab="past" aria-selected="false" aria-controls="grid">Past <i data-tab-count></i></button>
-        </div>
-
-        <div class="grid" id="grid" role="tabpanel" aria-live="polite">
+        <div class="grid" id="homeGrid" aria-live="polite">
           <div class="pcard pcard--sk" aria-hidden="true"><div class="sk sk--img"></div><div class="pcard__body"><div class="sk sk--line w40"></div><div class="sk sk--line w60"></div><div class="sk sk--line w80"></div></div></div>
           <div class="pcard pcard--sk" aria-hidden="true"><div class="sk sk--img"></div><div class="pcard__body"><div class="sk sk--line w40"></div><div class="sk sk--line w60"></div><div class="sk sk--line w80"></div></div></div>
           <div class="pcard pcard--sk" aria-hidden="true"><div class="sk sk--img"></div><div class="pcard__body"><div class="sk sk--line w40"></div><div class="sk sk--line w60"></div><div class="sk sk--line w80"></div></div></div>
         </div>
-        <p class="grid__empty" id="gridEmpty" hidden></p>
+        <div class="center-link reveal"><a href="/projects" class="btn btn-outline magnetic">See All Projects <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </div>
     </section>
 
-    <!-- ADVISOR -->
-    <section class="section advisor" id="advisor">
+    <section class="section advisor">
       <div class="container advisor__inner">
         <figure class="advisor__photo reveal">
-          <img src="assets/amarpal.jpg" alt="Amarpal Singh" loading="lazy" />
+          <img src="assets/amarpal.jpg" alt="Amarpal Singh, real estate consultant in Gurugram" loading="lazy" />
           <figcaption class="advisor__badge"><b><span data-years>15</span>+</b><span>years of<br/>experience</span></figcaption>
         </figure>
         <div class="advisor__text">
           <span class="label reveal">Your Advisor</span>
           <h2 class="title reveal">Meet <span class="accent">Amarpal Singh</span></h2>
-          <p class="reveal">I only show projects I would recommend to my own family. Before a project appears here, I check the developer's delivery record, the RERA registration and the real demand in that location.</p>
-          <p class="reveal">From your first site visit to possession, and leasing after that, you deal with me directly.</p>
+          <p class="reveal">Property is often the biggest financial decision a family or business makes. It deserves careful advice, not a sales pitch.</p>
+          <p class="reveal">From my office at Vatika Business Park, Sector 49, I run a property investment and management practice. I study each micro-market, check the paperwork and match you to property that fits your goal, whether that's rental income, long-term growth or a home for your family.</p>
           <ul class="ticks reveal">
-            <li>Honest advice, no pressure selling</li>
-            <li>Early access to new launches</li>
-            <li>Help with paperwork, loans and possession</li>
+            <li>Honest, data-backed advice with no pressure selling</li>
+            <li>Only RERA-registered projects from established developers</li>
+            <li>With you from the first site visit to possession and beyond</li>
           </ul>
-          <a href="#contact" class="btn btn-green magnetic reveal">Talk to Amarpal
-            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
+          <div class="btn-row reveal">
+            <a href="/about" class="btn btn-green magnetic">More About Me <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a href="/contact#enquire" class="btn btn-outline magnetic">Talk to Amarpal</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- STATS -->
-    <section class="stats" id="stats" hidden>
-      <div class="container"><div class="stats__grid" id="statsGrid"></div></div>
+    <section class="stats stats--cream" data-stats hidden>
+      <div class="container"><div class="stats__grid"></div></div>
     </section>
 
-    <!-- WHY -->
-    <section class="section why" id="why">
+    <section class="section services-preview">
       <div class="container">
         <div class="head">
-          <span class="label reveal">Why Buy Through Me</span>
+          <span class="label reveal">What I Do</span>
+          <h2 class="title reveal">Property Advice for <span class="accent">Every Goal</span></h2>
+          <p class="subtitle reveal">Buying your first home, building a rental portfolio or finding space for your business: one consultant handles it from start to finish.</p>
+        </div>
+        <div class="svc-grid">
+          <article class="svc reveal" data-tilt>
+            <span class="svc__icon"><svg viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M10 20v-6h4v6"/></svg></span>
+            <h3>Commercial Real Estate</h3>
+            <p>Retail shops, food courts, office spaces and high-street units in Gurugram's fastest-growing corridors, chosen for footfall, rental demand and long-term value.</p>
+
+            <a href="/services" class="svc__link">Learn more <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
+          <article class="svc reveal" data-tilt>
+            <span class="svc__icon"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg></span>
+            <h3>Residential Properties</h3>
+            <p>Luxury apartments, builder floors and plots, matched to how you want to live and what you want to spend, never the other way round.</p>
+
+            <a href="/services" class="svc__link">Learn more <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
+          <article class="svc reveal" data-tilt>
+            <span class="svc__icon"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>
+            <h3>Investment Advisory</h3>
+            <p>Before you commit, you see realistic rental yields, expected growth and how you could exit, so every rupee has a clear job to do.</p>
+
+            <a href="/services" class="svc__link">Learn more <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
+        </div>
+        <div class="center-link reveal"><a href="/services" class="btn btn-outline magnetic">View All Services <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+    </section>
+
+    <section class="section why why--cream">
+      <div class="container">
+        <div class="head">
+          <span class="label reveal">Why Work With Me</span>
           <h2 class="title reveal">Advice You Can <span class="accent">Trust</span></h2>
         </div>
         <div class="why__grid">
@@ -160,99 +188,75 @@
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section class="section contact" id="contact">
-      <div class="container contact__inner">
-        <div class="contact__info">
-          <span class="label label--light reveal">Get In Touch</span>
-          <h2 class="title reveal">Interested in a <span class="accent">Project?</span></h2>
-          <p class="reveal contact__lead">Send me a message and I'll reply personally, usually within a few hours. You can also call, WhatsApp or visit my office.</p>
+    <section class="section process ">
+      <div class="container">
+        <div class="head">
+          <span class="label reveal">How It Works</span>
+          <h2 class="title reveal">From First Call to <span class="accent">Keys in Hand</span></h2>
+          <p class="subtitle reveal">A clear, five-step process, so you always know what happens next.</p>
+        </div>
+        <ol class="steps">
+          <li class="step reveal"><span class="step__num">01</span><h3>Discovery Call</h3><p>We talk through your goal, budget, timeline and how much risk you're comfortable with.</p></li>
+          <li class="step reveal"><span class="step__num">02</span><h3>Curated Shortlist</h3><p>You get a short list of researched options, each with the numbers that matter.</p></li>
+          <li class="step reveal"><span class="step__num">03</span><h3>Site Visits</h3><p>We visit the shortlisted properties together, and I tell you honestly what I think of each.</p></li>
+          <li class="step reveal"><span class="step__num">04</span><h3>Deal & Documents</h3><p>I negotiate the price and check every document before you sign anything.</p></li>
+          <li class="step reveal"><span class="step__num">05</span><h3>Ongoing Care</h3><p>After the purchase I stay on for leasing, management and your next portfolio decision.</p></li>
+        </ol>
+      </div>
+    </section>
 
-          <ul class="info">
-            <li class="reveal" data-s-row="officeAddress">
-              <span class="info__icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
-              <div><b>Office</b><a data-s="officeAddress" href="https://maps.google.com/?q=Vatika+Business+Park+Sector+49+Gurugram" target="_blank" rel="noopener">Vatika Business Park, State Highway 13, Vatika City, Block W, Sector 49, Gurugram, Haryana 122018</a></div>
-            </li>
-            <li class="reveal" data-s-row="phones">
-              <span class="info__icon"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
-              <div><b>Call / WhatsApp</b><span data-s="phones"><a href="tel:+919899786660">+91 98997 86660</a><br/><a href="tel:+919899122055">+91 98991 22055</a></span></div>
-            </li>
-            <li class="reveal" data-s-row="email">
-              <span class="info__icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
-              <div><b>Email</b><a data-s="email" href="mailto:amarpaalsingh1990@gmail.com">amarpaalsingh1990@gmail.com</a></div>
-            </li>
-            <li class="reveal" data-s-row="officeHours">
-              <span class="info__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-              <div><b>Office Hours</b><span data-s="officeHours">All days · 9:00 am – 6:00 pm</span></div>
-            </li>
-          </ul>
-
-          <div class="socials reveal" data-socials>
-            <a data-social="instagram" href="https://www.instagram.com/amar.khatana1604" target="_blank" rel="noopener" aria-label="Instagram" class="magnetic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
-            <a data-social="youtube" href="https://youtube.com/@amarpalsingh1061" target="_blank" rel="noopener" aria-label="YouTube" class="magnetic"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
-            <a data-social="linkedin" href="https://www.linkedin.com/in/amarpal-singh-71524a244" target="_blank" rel="noopener" aria-label="LinkedIn" class="magnetic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 10v7M7.5 7v.01M11 17v-4a2.5 2.5 0 0 1 5 0v4M11 10v7"/></svg></a>
-            <a data-social="facebook" href="https://www.facebook.com/share/1D839etrES/" target="_blank" rel="noopener" aria-label="Facebook" class="magnetic"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
+    <section class="cta-band cta-band--cream">
+      <div class="container">
+        <div class="cta-band__box reveal">
+          <div>
+            <span class="label label--light">Free Consultation</span>
+            <h2 class="cta-band__title">Ready for Your Next <span class="accent">Property Move?</span></h2>
+            <p>Book a free, no-obligation consultation. I'm available every day, and I reply to every enquiry personally. <span class="cta-band__hours"><span data-s="officeHours">All days · 9:00 am – 6:00 pm</span></span></p>
+          </div>
+          <div class="cta-band__actions">
+            <a href="/contact#enquire" class="btn btn-gold magnetic">Book a Consultation <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a href="#" class="btn btn-glass magnetic" data-wa-link data-wa-text="Hi Amarpal, I saw your website and would like to know more.">WhatsApp Me</a>
           </div>
         </div>
-
-        <form class="form reveal" id="enquiryForm" novalidate>
-          <h3>Send an Enquiry</h3>
-          <p class="form__sub">Takes less than a minute.</p>
-          <div class="field"><input type="text" id="fName" name="name" required minlength="2" maxlength="80" autocomplete="name" placeholder=" " /><label for="fName">Your name</label></div>
-          <div class="field"><input type="tel" id="fPhone" name="phone" required maxlength="20" autocomplete="tel" inputmode="tel" placeholder=" " /><label for="fPhone">Phone number</label></div>
-          <div class="field">
-            <select id="fInterest" name="interest" required>
-              <option value="" disabled selected hidden></option>
-              <optgroup label="Projects" id="projectOptions" hidden></optgroup>
-              <optgroup label="General">
-                <option>Commercial property</option>
-                <option>Residential property</option>
-                <option>New launches</option>
-                <option>Something else</option>
-              </optgroup>
-            </select>
-            <label for="fInterest">I'm interested in</label>
-          </div>
-          <div class="field"><textarea id="fMsg" name="message" rows="3" maxlength="2000" placeholder=" "></textarea><label for="fMsg">Message (optional)</label></div>
-          <!-- Honeypot: hidden from people, bots fill it in -->
-          <div class="hp" aria-hidden="true"><label for="fWebsite">Leave this empty</label><input type="text" id="fWebsite" name="website" tabindex="-1" autocomplete="off" /></div>
-          <p class="form__error" id="formError" role="alert" hidden></p>
-          <button type="submit" class="btn btn-green btn-block magnetic">Send via WhatsApp
-            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <small class="form__note">Your enquiry is sent to Amarpal and opens in WhatsApp, ready to send.</small>
-        </form>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
   <footer class="footer">
     <div class="container footer__inner">
       <div>
-        <a href="#top" class="brand brand--light"><span class="brand__name">Amarpal Singh</span><span class="brand__tag">Projects · Gurugram</span></a>
-        <p class="footer__about">Handpicked real estate projects in Gurugram, with honest advice and support from booking to possession.</p>
+        <a href="/" class="brand brand--light"><span class="brand__name">Amarpal Singh</span><span class="brand__tag">Real Estate · Gurugram</span></a>
+        <p class="footer__about">Commercial and residential property advice in Gurugram for 15+ years: buying, leasing, investing and portfolio management, with one consultant from first call to keys in hand.</p>
+        <div class="socials socials--footer" data-socials><a data-social="instagram" href="https://www.instagram.com/amar.khatana1604" target="_blank" rel="noopener" aria-label="Instagram" class="magnetic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a><a data-social="youtube" href="https://youtube.com/@amarpalsingh1061" target="_blank" rel="noopener" aria-label="Youtube" class="magnetic"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a><a data-social="linkedin" href="https://www.linkedin.com/in/amarpal-singh-71524a244" target="_blank" rel="noopener" aria-label="Linkedin" class="magnetic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 10v7M7.5 7v.01M11 17v-4a2.5 2.5 0 0 1 5 0v4M11 10v7"/></svg></a><a data-social="facebook" href="https://www.facebook.com/share/1D839etrES/" target="_blank" rel="noopener" aria-label="Facebook" class="magnetic"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a></div>
+      </div>
+      <div class="footer__col">
+        <h4>Explore</h4>
+        <a href="/">Home</a>
+        <a href="/about">About Amarpal</a>
+        <a href="/services">Services</a>
+        <a href="/contact#faq">FAQ</a>
+        <a href="/contact">Contact</a>
       </div>
       <div class="footer__col">
         <h4>Projects</h4>
-        <a href="#projects" data-go-tab="current">Current projects</a>
-        <a href="#projects" data-go-tab="upcoming">Upcoming launches</a>
-        <a href="#projects" data-go-tab="past">Past projects</a>
+        <a href="/projects?tab=current">Current projects</a>
+        <a href="/projects?tab=upcoming">Upcoming launches</a>
+        <a href="/projects?tab=past">Past projects</a>
       </div>
       <div class="footer__col">
         <h4>Contact</h4>
-        <span data-s="phonePrimary">+91 98997 86660</span>
+        <a data-tel-link href="tel:+919899786660"><span data-s="phonePrimary">+91 98997 86660</span></a>
         <a data-s="email" href="mailto:amarpaalsingh1990@gmail.com">amarpaalsingh1990@gmail.com</a>
         <span data-s="officeHours">All days · 9:00 am – 6:00 pm</span>
+        <a data-map-link href="https://maps.google.com/?q=Vatika+Business+Park+Sector+49+Gurugram" target="_blank" rel="noopener">Vatika Business Park, Sector 49</a>
       </div>
     </div>
     <div class="container footer__bottom">
-      <span>© <span id="year"></span> Amarpal Singh. All rights reserved.</span>
-      <a href="#top">Back to top ↑</a>
+      <span>© <span data-year></span> Amarpal Singh. All rights reserved.</span>
+      <a href="#main">Back to top ↑</a>
     </div>
   </footer>
 
-  <!-- PROJECT DETAILS MODAL -->
   <dialog class="modal" id="modal" aria-labelledby="modalTitle">
     <button class="modal__close" id="modalClose" aria-label="Close">
       <svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -260,7 +264,7 @@
     <div class="modal__content" id="modalContent"></div>
   </dialog>
 
-  <a class="wa-float" id="waFloat" href="https://wa.me/919899786660" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-wa-link data-wa-text="Hi Amarpal, I saw your projects website and would like to know more.">
+  <a class="wa-float" id="waFloat" href="https://wa.me/919899786660" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-wa-link data-wa-text="Hi Amarpal, I saw your website and would like to know more.">
     <svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.5C5.3 9.8 10.1 5.1 16 5.1s10.6 4.7 10.6 10.5S21.9 26.1 16 26.1zm5.8-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.6 8.6 0 0 1-4.3-3.7c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.6 4.9 2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>
   </a>
 

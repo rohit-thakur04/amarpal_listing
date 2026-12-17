@@ -1,4 +1,5 @@
-/* Amarpal Singh · Projects website
+/* Amarpal Singh · Real estate website (multi-page)
+   One script for every page: each feature runs only if its elements are on the page.
    All text that comes from the API is inserted with textContent (never innerHTML). */
 (function () {
   "use strict";
@@ -69,6 +70,7 @@
     }
   }
   const monthYear = (d) => (d ? new Date(d).toLocaleDateString("en-IN", { month: "short", year: "numeric" }) : "");
+  const params = new URLSearchParams(location.search);
 
   const STATUS = {
     current: { pill: "Available now", tag: "Now Available" },
@@ -78,9 +80,9 @@
   const pillText = (p) => (p.status === "past" ? (p.pastBadge === "sold-out" ? "Sold out" : "Delivered") : STATUS[p.status].pill);
 
   document.documentElement.classList.remove("no-js");
-  $("#year").textContent = new Date().getFullYear();
+  $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
-  /* ================= scroll effects ================= */
+  /* ================= nav + scroll effects ================= */
   const nav = $("#nav");
   const navLinks = $("#navLinks");
   const progress = $("#progress");
@@ -92,8 +94,8 @@
     nav.classList.toggle("hide", y > lastY && y > 400 && !navLinks.classList.contains("open"));
     lastY = y;
     const max = document.documentElement.scrollHeight - innerHeight;
-    progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-    waFloat.classList.toggle("show", y > innerHeight * 0.6);
+    if (progress) progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    if (waFloat) waFloat.classList.toggle("show", y > innerHeight * 0.5);
   }
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -108,17 +110,7 @@
   }
   toggle.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
   $$("a", navLinks).forEach((a) => a.addEventListener("click", () => setMenu(false)));
-
-  /* Active nav link */
-  const sectionObserver = new IntersectionObserver(
-    (entries) =>
-      entries.forEach((e) => {
-        if (e.isIntersecting)
-          $$("a", navLinks).forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
-      }),
-    { rootMargin: "-45% 0px -50% 0px" }
-  );
-  $$("section[id]").forEach((s) => sectionObserver.observe(s));
+  addEventListener("keydown", (e) => e.key === "Escape" && navLinks.classList.contains("open") && setMenu(false));
 
   /* ================= animations (re-usable for new cards) ================= */
   function countUp(el) {
@@ -177,15 +169,13 @@
         const r = card.getBoundingClientRect();
         const x = e.clientX - r.left;
         const y = e.clientY - r.top;
-        card.style.setProperty("--mx", x + "px");
-        card.style.setProperty("--my", y + "px");
         card.style.transform = `perspective(1000px) rotateX(${(y / r.height - 0.5) * -3}deg) rotateY(${(x / r.width - 0.5) * 3}deg) translateY(-8px)`;
       });
       card.addEventListener("mouseleave", () => (card.style.transform = ""));
     });
   }
 
-  /* Hero photo: slow parallax while scrolling */
+  /* Hero / page-header photo: slow parallax while scrolling */
   const heroBg = $("[data-hero-bg]");
   if (heroBg && !reduceMotion) {
     let ticking = false;
@@ -207,6 +197,14 @@
 
   reveal();
   magnetic();
+  tilt($$("[data-tilt]"));
+
+  /* FAQ: one answer open at a time */
+  $$(".faq details").forEach((d) =>
+    d.addEventListener("toggle", () => {
+      if (d.open) $$(".faq details[open]").forEach((o) => o !== d && (o.open = false));
+    })
+  );
 
   /* ================= phone-frame videos ================= */
   const allVcards = new Set();
@@ -297,26 +295,33 @@
   /* ================= state ================= */
   const state = { projects: [], featured: null, settings: null, tab: "current", whatsapp: "919899786660" };
 
-  /* ================= enquiry prefill ================= */
+  /* ================= enquiry (form lives on the contact page) ================= */
+  const form = $("#enquiryForm");
   const interest = $("#fInterest");
   const projectOptions = $("#projectOptions");
 
   function ensureOption(title) {
+    if (!interest) return;
     if (![...interest.options].some((o) => o.value === title)) {
       projectOptions.append(h("option", { value: title, text: title }));
       projectOptions.hidden = false;
     }
   }
 
+  /** "Enquire" anywhere: fill in the form on this page, or open the contact page with the project chosen. */
   function enquire(project) {
+    if (!form) {
+      location.href = "/contact?project=" + encodeURIComponent(project.slug || project.title) + "#enquire";
+      return;
+    }
     ensureOption(project.title);
     interest.value = project.title;
-    if (modal.open) closeModal();
-    $("#contact").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    if (modal && modal.open) closeModal();
+    $("#enquire").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
     setTimeout(() => $("#fName").focus({ preventScroll: true }), 700);
   }
 
-  /* ================= featured ================= */
+  /* ================= featured (home page) ================= */
   function lead(tagline) {
     const words = tagline.split(/\s+/);
     if (words.length < 3) return h("p.feature__lead", { text: tagline });
@@ -340,20 +345,21 @@
   }
 
   function renderFeatured(p) {
+    const section = $("#featured");
+    if (!section) return;
     const mount = $("#featuredMount");
     const videosMount = $("#featuredVideos");
     releaseVcards(videosMount);
     mount.replaceChildren();
     videosMount.replaceChildren();
     if (!p) {
-      $("#featured").hidden = true;
-      $$("[data-nav-featured]").forEach((a) => (a.hidden = true));
+      section.hidden = true;
       return;
     }
     const cover = sized(p.coverImage && p.coverImage.url, 1400);
-    // Show the featured project's photo behind the hero too.
+    // Show the featured project's photo behind the home hero too.
     const heroCover = sized(p.coverImage && p.coverImage.url, 2000);
-    if (heroBg && heroCover) heroBg.src = heroCover;
+    if (heroBg && heroCover && heroBg.dataset.heroBg !== "fixed") heroBg.src = heroCover;
     const eyebrow = [p.developer, p.subtitle].filter(Boolean).join(" · ");
     const card = h(
       "div.feature.reveal",
@@ -376,7 +382,7 @@
         h(
           "div.feature__actions",
           {},
-          h("a.btn.btn-primary.magnetic", { href: "#contact", onclick: (e) => (e.preventDefault(), enquire(p)) }, `Enquire About ${p.title}`, icon(ICON.arrow)),
+          h("a.btn.btn-primary.magnetic", { href: "/contact", onclick: (e) => (e.preventDefault(), enquire(p)) }, `Enquire About ${p.title}`, icon(ICON.arrow)),
           h("button.btn.btn-outline.magnetic", { type: "button", onclick: () => openModal(p) }, "View Details")
         )
       )
@@ -392,28 +398,27 @@
         h("h3.videos__title", {}, `See ${p.title} `, h("span.accent", { text: "Come Alive" })),
         h("p", { text: "Take a quick look at the location and the lifestyle on offer. Tap a video to turn the sound on." }),
         p.highlights && p.highlights.length ? h("ul.ticks", {}, p.highlights.slice(0, 4).map((t) => h("li", { text: t }))) : null,
-        h("a.btn.btn-outline.magnetic", { href: "#contact", onclick: (e) => (e.preventDefault(), enquire(p)) }, "Book a Site Visit")
+        h("a.btn.btn-outline.magnetic", { href: "/contact", onclick: (e) => (e.preventDefault(), enquire(p)) }, "Book a Site Visit")
       );
       videosMount.append(h("div.videos", {}, intro, h("div.videos__grid" + (vids.length === 1 ? ".videos__grid--1" : ""), {}, vids)));
     }
-    reveal($("#featured"));
-    magnetic($("#featured"));
+    reveal(section);
+    magnetic(section);
   }
 
-  /* ================= project grid + tabs ================= */
+  /* ================= project grid + tabs (projects page) ================= */
   const grid = $("#grid");
   const gridEmpty = $("#gridEmpty");
   const tabs = $("#tabs");
-  const pill = $(".tabs__pill", tabs);
+  const pill = tabs && $(".tabs__pill", tabs);
 
   function movePill() {
+    if (!tabs) return;
     const btn = $(`[data-tab="${state.tab}"]`, tabs);
     if (!btn) return;
     pill.style.width = btn.offsetWidth + "px";
     pill.style.transform = `translateX(${btn.offsetLeft}px)`;
   }
-  addEventListener("resize", movePill);
-  if (document.fonts) document.fonts.ready.then(movePill);
 
   function projectCard(p) {
     const cover = sized(p.coverImage && p.coverImage.url, 800);
@@ -490,39 +495,72 @@
     $$(".tabs__btn", tabs).forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === tab));
     movePill();
     renderGrid(animate);
+    if (history.replaceState) {
+      const url = new URL(location.href);
+      url.searchParams.set("tab", tab);
+      history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+    }
   }
 
-  $$(".tabs__btn", tabs).forEach((b) => b.addEventListener("click", () => b.dataset.tab !== state.tab && setTab(b.dataset.tab)));
-  tabs.addEventListener("keydown", (e) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    const btns = $$(".tabs__btn", tabs);
-    const i = btns.findIndex((b) => b.dataset.tab === state.tab);
-    const next = btns[(i + (e.key === "ArrowRight" ? 1 : btns.length - 1)) % btns.length];
-    next.focus();
-    setTab(next.dataset.tab);
-  });
-  $$("[data-go-tab]").forEach((a) => a.addEventListener("click", () => state.projects.length && setTab(a.dataset.goTab, false)));
+  if (tabs) {
+    addEventListener("resize", movePill);
+    if (document.fonts) document.fonts.ready.then(movePill);
+    $$(".tabs__btn", tabs).forEach((b) => b.addEventListener("click", () => b.dataset.tab !== state.tab && setTab(b.dataset.tab)));
+    tabs.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const btns = $$(".tabs__btn", tabs);
+      const i = btns.findIndex((b) => b.dataset.tab === state.tab);
+      const next = btns[(i + (e.key === "ArrowRight" ? 1 : btns.length - 1)) % btns.length];
+      next.focus();
+      setTab(next.dataset.tab);
+    });
+  }
 
   function renderProjects() {
     const counts = { current: 0, upcoming: 0, past: 0 };
     state.projects.forEach((p) => counts[p.status]++);
-    $$(".tabs__btn", tabs).forEach((b) => ($("[data-tab-count]", b).textContent = counts[b.dataset.tab] || ""));
+
     const heroCurrent = $("[data-count-current]");
     const heroUpcoming = $("[data-count-upcoming]");
-    heroCurrent.textContent = counts.current;
-    heroUpcoming.textContent = counts.upcoming;
+    if (heroCurrent) heroCurrent.textContent = counts.current;
+    if (heroUpcoming) heroUpcoming.textContent = counts.upcoming;
 
     // Enquiry dropdown: current + upcoming projects
-    projectOptions.replaceChildren(
-      ...state.projects.filter((p) => p.status !== "past").map((p) => h("option", { value: p.title, text: p.title }))
-    );
-    projectOptions.hidden = projectOptions.children.length === 0;
+    if (projectOptions) {
+      projectOptions.replaceChildren(
+        ...state.projects.filter((p) => p.status !== "past").map((p) => h("option", { value: p.title, text: p.title }))
+      );
+      projectOptions.hidden = projectOptions.children.length === 0;
+    }
 
-    state.tab = ["current", "upcoming", "past"].find((t) => counts[t]) || "current";
-    setTab(state.tab, false);
+    // Home page: a few projects (selling now, else launching soon), not repeating the featured one.
+    const homeGrid = $("#homeGrid");
+    if (homeGrid) {
+      const featuredId = state.featured && state.featured._id;
+      const pick = (status) => state.projects.filter((p) => p.status === status && p._id !== featuredId).slice(0, 3);
+      let list = pick("current");
+      const label = $("[data-home-label]");
+      if (!list.length) {
+        list = pick("upcoming");
+        if (label) label.textContent = "Launching Soon";
+      }
+      if (!list.length) $("#homeProjects").hidden = true;
+      else {
+        homeGrid.replaceChildren(...list.map(projectCard));
+        tilt($$(".pcard", homeGrid));
+        reveal(homeGrid);
+      }
+    }
+
+    if (tabs) {
+      $$(".tabs__btn", tabs).forEach((b) => ($("[data-tab-count]", b).textContent = counts[b.dataset.tab] || ""));
+      const asked = params.get("tab");
+      state.tab = STATUS[asked] ? asked : ["current", "upcoming", "past"].find((t) => counts[t]) || "current";
+      setTab(state.tab, false);
+    }
   }
 
-  /* ================= modal ================= */
+  /* ================= modal (home + projects pages) ================= */
   const modal = $("#modal");
   const modalContent = $("#modalContent");
 
@@ -570,6 +608,7 @@
   }
 
   function openModal(p, fromHistory = false) {
+    if (!modal) return;
     releaseVcards(modalContent);
     const eyebrow = [p.developer, p.subtitle].filter(Boolean).join(" · ");
     const vids = (p.videos || []).map((v) => makeVcard(v)).filter(Boolean);
@@ -605,31 +644,33 @@
     modalContent.scrollTop = 0;
     if (!modal.open) modal.showModal();
     document.body.classList.add("modal-open");
-    if (!fromHistory && p.slug) history.pushState({ modal: p.slug }, "", "#project/" + p.slug);
+    if (!fromHistory && p.slug) history.pushState({ modal: p.slug }, "", location.pathname + location.search + "#project/" + p.slug);
   }
 
   function closeModal(fromHistory = false) {
-    if (!modal.open) return;
+    if (!modal || !modal.open) return;
     releaseVcards(modalContent);
     modal.close();
     document.body.classList.remove("modal-open");
     if (!fromHistory && history.state && history.state.modal) history.back();
   }
 
-  $("#modalClose").addEventListener("click", () => closeModal());
-  modal.addEventListener("cancel", (e) => {
-    e.preventDefault();
-    closeModal();
-  });
-  modal.addEventListener("click", (e) => e.target === modal && closeModal());
-  addEventListener("popstate", () => {
-    const slug = (location.hash.match(/^#project\/([\w-]+)$/) || [])[1];
-    const p = slug && state.projects.find((x) => x.slug === slug);
-    if (p) openModal(p, true);
-    else closeModal(true);
-  });
+  if (modal) {
+    $("#modalClose").addEventListener("click", () => closeModal());
+    modal.addEventListener("cancel", (e) => {
+      e.preventDefault();
+      closeModal();
+    });
+    modal.addEventListener("click", (e) => e.target === modal && closeModal());
+    addEventListener("popstate", () => {
+      const slug = (location.hash.match(/^#project\/([\w-]+)$/) || [])[1];
+      const p = slug && state.projects.find((x) => x.slug === slug);
+      if (p) openModal(p, true);
+      else closeModal(true);
+    });
+  }
 
-  /* ================= settings ================= */
+  /* ================= settings (every page) ================= */
   function waLink(text) {
     return `https://wa.me/${state.whatsapp}${text ? "?text=" + encodeURIComponent(text) : ""}`;
   }
@@ -659,7 +700,8 @@
 
     setText("officeAddress", s.officeAddress);
     const map = safeUrl(s.mapUrl) || "https://maps.google.com/?q=" + encodeURIComponent(s.officeAddress || "");
-    $$('[data-s="officeAddress"]').forEach((a) => (a.href = map));
+    $$('[data-s="officeAddress"]').forEach((a) => a.tagName === "A" && (a.href = map));
+    $$("[data-map-link]").forEach((a) => (a.href = map));
 
     const phones = [s.phonePrimary, s.phoneSecondary].filter(Boolean);
     $$('[data-s="phones"]').forEach((el) => {
@@ -671,9 +713,11 @@
     });
     $$('[data-s-row="phones"]').forEach((el) => (el.hidden = !phones.length));
     setText("phonePrimary", s.phonePrimary);
+    if (s.phonePrimary) $$("[data-tel-link]").forEach((a) => (a.href = "tel:" + s.phonePrimary.replace(/[^\d+]/g, "")));
 
     setText("email", s.email);
     $$('[data-s="email"]').forEach((a) => a.tagName === "A" && (a.href = "mailto:" + s.email));
+    if (s.email) $$("[data-mail-link]").forEach((a) => (a.href = "mailto:" + s.email));
     setText("officeHours", s.officeHours);
 
     const social = s.social || {};
@@ -686,8 +730,9 @@
     if (s.yearsExperience !== undefined) $$("[data-years]").forEach((el) => (el.textContent = s.yearsExperience));
 
     const stats = (s.stats || []).filter((x) => x.value || x.label);
-    const statsGrid = $("#statsGrid");
-    if (stats.length) {
+    $$("[data-stats]").forEach((section) => {
+      const statsGrid = $(".stats__grid", section);
+      if (!stats.length) return;
       statsGrid.style.setProperty("--cols", Math.min(stats.length, 4));
       statsGrid.replaceChildren(
         ...stats.map((st) => {
@@ -698,94 +743,116 @@
           return h("div.stats__item.reveal", {}, num, h("div.stats__label", { text: st.label }));
         })
       );
-      $("#stats").hidden = false;
+      section.hidden = false;
       reveal(statsGrid);
-    }
+    });
   }
 
   /* ================= load data ================= */
   function projectsUnavailable() {
-    // API down: hide project sections cleanly, keep the rest of the site working.
-    $("#featured").hidden = true;
-    $("#projects").hidden = true;
-    $$("[data-nav-featured],[data-nav-projects]").forEach((a) => (a.hidden = true));
-    $("#heroCounts").querySelectorAll("li").forEach((li, i) => i < 2 && (li.hidden = true));
-    const explore = $('.hero__actions a[href="#projects"]');
-    if (explore) {
-      explore.href = "#contact";
-      explore.firstChild.textContent = "Ask About Projects ";
+    // API down: hide project parts cleanly, keep the rest of the site working.
+    const featured = $("#featured");
+    if (featured) featured.hidden = true;
+    if (grid) {
+      grid.replaceChildren();
+      if (tabs) tabs.hidden = true;
+      gridEmpty.hidden = false;
+      gridEmpty.textContent = "Projects couldn't be loaded just now. Please refresh, or message me to hear what's available.";
     }
+    const homeProjects = $("#homeProjects");
+    if (homeProjects) homeProjects.hidden = true;
+    const counts = $("#heroCounts");
+    if (counts) $$("li", counts).forEach((li, i) => i < 2 && (li.hidden = true));
   }
 
   async function load() {
     applyWhatsapp();
     const api = window.SiteAPI;
-    if (!api) return projectsUnavailable();
+    const needsProjects = !!(grid || $("#homeGrid") || $("#featured") || $("#heroCounts") || projectOptions);
+    if (!api) return needsProjects && projectsUnavailable();
 
-    const [settings, projects, featured] = await Promise.allSettled([api.getSettings(), api.getProjects(), api.getFeatured()]);
+    const [settings, projects, featured] = await Promise.allSettled([
+      api.getSettings(),
+      needsProjects ? api.getProjects() : Promise.resolve(null),
+      $("#featured") ? api.getFeatured() : Promise.resolve(null),
+    ]);
 
     if (settings.status === "fulfilled" && settings.value) applySettings(settings.value);
+    if (!needsProjects) return;
 
     if (projects.status !== "fulfilled" || !Array.isArray(projects.value)) return projectsUnavailable();
     state.projects = projects.value.filter((p) => p && p.title && STATUS[p.status]);
-    state.featured = featured.status === "fulfilled" ? featured.value : state.projects.find((p) => p.isFeatured) || null;
-    renderFeatured(state.featured);
+    if ($("#featured")) {
+      state.featured = featured.status === "fulfilled" && featured.value ? featured.value : state.projects.find((p) => p.isFeatured) || null;
+      renderFeatured(state.featured);
+    }
     renderProjects();
+
+    // Contact page opened from an "Enquire" button: pre-select that project.
+    const asked = params.get("project");
+    if (asked && interest) {
+      const p = state.projects.find((x) => x.slug === asked || x.title === asked);
+      if (p) {
+        ensureOption(p.title);
+        interest.value = p.title;
+      }
+    }
 
     // Shared link to a project: #project/<slug>
     const slug = (location.hash.match(/^#project\/([\w-]+)$/) || [])[1];
     const p = slug && state.projects.find((x) => x.slug === slug);
-    if (p) {
-      history.replaceState(null, "", location.pathname);
+    if (p && modal) {
+      history.replaceState(null, "", location.pathname + location.search);
       openModal(p);
     }
   }
   load();
 
   /* ================= enquiry form ================= */
-  const form = $("#enquiryForm");
-  const formError = $("#formError");
-  function fail(msg, field) {
-    formError.textContent = msg;
-    formError.hidden = false;
-    if (field) {
-      field.closest(".field").classList.add("invalid");
-      field.focus();
-    }
+  if (form) {
+    const formError = $("#formError");
+    const fail = (msg, field) => {
+      formError.textContent = msg;
+      formError.hidden = false;
+      if (field) {
+        field.closest(".field").classList.add("invalid");
+        field.focus();
+      }
+    };
+    form.addEventListener("input", (e) => {
+      const f = e.target.closest(".field");
+      if (f) f.classList.remove("invalid");
+      formError.hidden = true;
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = $("#fName").value.trim();
+      const phone = $("#fPhone").value.trim();
+      const choice = interest.value;
+      const message = $("#fMsg").value.trim();
+      if (name.length < 2) return fail("Please enter your name.", $("#fName"));
+      if (!/^[+\d][\d\s()-]{6,19}$/.test(phone)) return fail("Please enter a valid phone number.", $("#fPhone"));
+      if (!choice) return fail("Please choose what you're interested in.", interest);
+
+      const project = state.projects.find((p) => p.title === choice);
+      // Save the enquiry (does not block WhatsApp opening).
+      if (window.SiteAPI) {
+        window.SiteAPI.sendEnquiry({
+          name,
+          phone,
+          interest: choice,
+          message,
+          projectId: project ? project._id : "",
+          website: $("#fWebsite").value,
+        }).catch(() => {});
+      }
+
+      const text = `Hi Amarpal, I'm ${name}.\nInterested in: ${choice}\nPhone: ${phone}` + (message ? `\n\n${message}` : "");
+      window.open(waLink(text), "_blank", "noopener");
+      form.reset();
+      formError.hidden = true;
+      $(".form__note", form).textContent = "Thank you! Your enquiry has been sent. Finish sending it in WhatsApp.";
+    });
   }
-  form.addEventListener("input", (e) => {
-    const f = e.target.closest(".field");
-    if (f) f.classList.remove("invalid");
-    formError.hidden = true;
-  });
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = $("#fName").value.trim();
-    const phone = $("#fPhone").value.trim();
-    const choice = interest.value;
-    const message = $("#fMsg").value.trim();
-    if (name.length < 2) return fail("Please enter your name.", $("#fName"));
-    if (!/^[+\d][\d\s()-]{6,19}$/.test(phone)) return fail("Please enter a valid phone number.", $("#fPhone"));
-    if (!choice) return fail("Please choose what you're interested in.", interest);
-
-    const project = state.projects.find((p) => p.title === choice);
-    // Save the enquiry (does not block WhatsApp opening).
-    if (window.SiteAPI) {
-      window.SiteAPI.sendEnquiry({
-        name,
-        phone,
-        interest: choice,
-        message,
-        projectId: project ? project._id : "",
-        website: $("#fWebsite").value,
-      }).catch(() => {});
-    }
-
-    const text = `Hi Amarpal, I'm ${name}.\nInterested in: ${choice}\nPhone: ${phone}` + (message ? `\n\n${message}` : "");
-    window.open(waLink(text), "_blank", "noopener");
-    form.reset();
-    formError.hidden = true;
-    $(".form__note", form).textContent = "Thank you! Your enquiry has been sent. Finish sending it in WhatsApp.";
-  });
 })();
