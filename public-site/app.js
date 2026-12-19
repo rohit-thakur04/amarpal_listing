@@ -1,4 +1,4 @@
-/* Amarpal Singh · Real estate website (multi-page)
+/* Ishvaro · Real estate website (multi-page)
    One script for every page: each feature runs only if its elements are on the page.
    All text that comes from the API is inserted with textContent (never innerHTML). */
 (function () {
